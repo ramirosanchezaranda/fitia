@@ -103,3 +103,14 @@
  .chat-bubble.assistant .markdown-table-wrap{margin-left:0;margin-right:0}
  .chat-bubble.assistant .markdown-table-wrap table{width:540px;min-width:540px;font-size:11px}
 }
+
+
+/* Chat scrolling and compact structured answers */
+.chat-panel{min-height:0}
+.chat-messages{min-height:0;max-height:none;flex:1 1 auto;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#48543a transparent}
+.chat-bubble.assistant{max-width:100%;width:100%;box-sizing:border-box;overflow-wrap:anywhere}
+.chat-bubble.assistant ul,.chat-bubble.assistant ol{padding-left:20px;margin:9px 0 13px}
+.chat-bubble.assistant li{margin:8px 0;line-height:1.65}
+.chat-bubble.assistant li strong{color:#d7f39c}
+.chat-bubble.assistant table,.chat-bubble.assistant .markdown-table-wrap{display:none!important}
+@media(max-width:760px){.chat-panel{height:calc(100dvh - 190px);max-height:calc(100dvh - 190px);min-height:440px;overflow:hidden}.chat-messages{min-height:0;max-height:none;flex:1 1 0%;padding:15px 1px;overscroll-behavior-y:contain}.chat-bubble.assistant{max-width:100%;width:100%}}
