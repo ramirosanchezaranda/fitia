@@ -3,17 +3,14 @@ import { Activity, ArrowRight, Bell, Camera, Check, ChevronDown, ChevronRight, E
 
 type Tab = 'Inicio' | 'Comidas' | 'IA' | 'Perfil'
 type Meal = { id:number; name:string; detail:string; kcal:number; time:string }
-const initialMeals: Meal[] = [
-  {id:1,name:'Desayuno',detail:'Yogur natural, avena y banana',kcal:340,time:'08:30'},
-  {id:2,name:'Almuerzo',detail:'Pollo grillado, arroz y vegetales',kcal:620,time:'13:15'}
-]
+const initialMeals: Meal[] = []
 const read = <T,>(key:string, fallback:T):T => { try { const v=localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback } catch { return fallback } }
 
 function App(){
   const [tab,setTab] = useState<Tab>('Inicio')
-  const [meals,setMeals] = useState<Meal[]>(()=>read('fitia.meals',initialMeals))
-  const [water,setWater] = useState(()=>read('fitia.water',4))
-  const [weight,setWeight] = useState(()=>read('fitia.weight','105'))
+  const [meals,setMeals] = useState<Meal[]>(()=>read('fitia.meals',[]))
+  const [water,setWater] = useState(()=>read('fitia.water',0))
+  const [weight,setWeight] = useState(()=>read('fitia.weight',''))
   const [apiKey,setApiKey] = useState(()=>localStorage.getItem('fitia.groqKey') || '')
   const [keyInput,setKeyInput] = useState(apiKey)
   const [showKey,setShowKey] = useState(false)
@@ -26,6 +23,17 @@ function App(){
   const [toast,setToast] = useState('')
   const [photo,setPhoto] = useState<string|null>(null)
   const [testing,setTesting] = useState(false)
+  const [onboardingDone,setOnboardingDone] = useState(()=>localStorage.getItem('fitia.onboardingComplete')==='true')
+  const [introStep,setIntroStep] = useState(0)
+  const [profile,setProfile] = useState(()=>read('fitia.profile',{name:'',age:'',sex:'',height:'',weight:'',goal:'',activity:'',diet:'',allergies:''}))
+  const updateProfile=(key:string,value:string)=>setProfile((p:any)=>({...p,[key]:value}))
+  const finishOnboarding=()=>{
+    if(!profile.name.trim()||!profile.age||!profile.height||!profile.weight||!profile.goal||!profile.activity){notify('Completá los campos obligatorios.');return}
+    localStorage.setItem('fitia.profile',JSON.stringify(profile))
+    localStorage.setItem('fitia.weight',JSON.stringify(profile.weight))
+    localStorage.setItem('fitia.onboardingComplete','true')
+    setWeight(profile.weight);setOnboardingDone(true);notify('Tu espacio está listo. ¡Bienvenido a Fitia!')
+  }
 
   useEffect(()=>{localStorage.setItem('fitia.meals',JSON.stringify(meals))},[meals])
   useEffect(()=>{localStorage.setItem('fitia.water',JSON.stringify(water))},[water])
@@ -50,6 +58,15 @@ function App(){
   const total=meals.reduce((s,m)=>s+m.kcal,0)
   const tabs:{name:Tab;icon:typeof Home;label:string}[]=[{name:'Inicio',icon:Home,label:'Inicio'},{name:'Comidas',icon:Utensils,label:'Comidas'},{name:'IA',icon:Sparkles,label:'IA'},{name:'Perfil',icon:Activity,label:'Perfil'}]
   const testKey=async()=>{setTesting(true);try{const old=apiKey;const candidate=keyInput.trim();if(!candidate)throw new Error('Pegá tu API Key primero.');const res=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:`Bearer ${candidate}`}});if(!res.ok)throw new Error('Groq rechazó la clave. Revisá que sea correcta.');setApiKey(candidate);localStorage.setItem('fitia.groqKey',candidate);notify('Conexión con Groq verificada.');}catch(e){notify(e instanceof Error?e.message:'No se pudo verificar.')}finally{setTesting(false)}}
+  if(!onboardingDone) return <div className="onboarding-shell">
+    <header className="onboarding-top"><div className="brand"><div className="brand-mark"><Waves size={21}/></div><span>fitia<span className="brand-dot">.</span></span></div><span className="onboarding-step">{introStep===0?'BIENVENIDA':`PASO ${introStep} DE 3`}</span></header>
+    <main className="onboarding-main">
+      {introStep===0&&<section className="intro-screen"><div className="intro-orbit"><div className="intro-orbit-inner"><Waves size={48}/></div><span className="orbit-dot dot-one"/><span className="orbit-dot dot-two"/><span className="orbit-dot dot-three"/></div><span className="eyebrow">UN NUEVO COMIENZO</span><h1>Tu bienestar,<br/><em>a tu manera.</em></h1><p>Un espacio para conocer tus hábitos, organizar tus comidas y construir una relación más consciente con tu alimentación. Sin exigencias. A tu ritmo.</p><button className="primary-btn onboarding-cta" onClick={()=>setIntroStep(1)}>Comenzar <ArrowRight size={17}/></button><small>Te va a llevar unos minutos configurar tu espacio.</small></section>}
+      {introStep===1&&<section className="setup-screen"><div className="setup-progress"><span style={{width:'33%'}}/></div><span className="eyebrow">PRIMERO, LO BÁSICO</span><h1>Conozcámonos.</h1><p>Estos datos nos ayudan a adaptar Fitia a vos. Los campos con * son obligatorios.</p><div className="setup-fields"><label>¿Cómo te llamás? *<input value={profile.name} onChange={e=>updateProfile('name',e.target.value)} placeholder="Tu nombre"/></label><div className="setup-two"><label>Edad *<input type="number" min="13" max="110" value={profile.age} onChange={e=>updateProfile('age',e.target.value)} placeholder="Ej. 28"/></label><label>Altura (cm) *<input type="number" min="100" max="250" value={profile.height} onChange={e=>updateProfile('height',e.target.value)} placeholder="Ej. 175"/></label></div><label>Peso actual (kg) *<input type="number" min="25" max="350" step="0.1" value={profile.weight} onChange={e=>updateProfile('weight',e.target.value)} placeholder="Ej. 75"/></label><label>Sexo (opcional)<select value={profile.sex} onChange={e=>updateProfile('sex',e.target.value)}><option value="">Prefiero no indicarlo</option><option value="Mujer">Mujer</option><option value="Varón">Varón</option><option value="Otro">Otro</option></select></label></div><div className="setup-actions"><button className="secondary-btn" onClick={()=>setIntroStep(0)}>Volver</button><button className="primary-btn" onClick={()=>{if(!profile.name.trim()||!profile.age||!profile.height||!profile.weight){notify('Completá nombre, edad, altura y peso.');return}setIntroStep(2)}}>Continuar <ArrowRight size={16}/></button></div></section>}
+      {introStep===2&&<section className="setup-screen"><div className="setup-progress"><span style={{width:'66%'}}/></div><span className="eyebrow">TUS OBJETIVOS</span><h1>¿Qué te gustaría lograr?</h1><p>No hay respuestas correctas. Podés cambiar tus preferencias más adelante.</p><div className="choice-group"><label>Mi objetivo principal *</label>{[['mejorar','Mejorar mi alimentación'],['mantener','Mantener mi peso actual'],['bajar','Bajar de peso'],['subir','Subir de peso o ganar masa muscular'],['energia','Sentirme con más energía']].map(([v,l])=><button key={v} className={profile.goal===v?'choice selected':'choice'} onClick={()=>updateProfile('goal',v)}><span>{l}</span>{profile.goal===v&&<Check size={17}/>}</button>)}</div><div className="choice-group"><label>¿Cómo describirías tu actividad física? *</label>{[['baja','Baja · casi no hago ejercicio'],['ligera','Ligera · 1 a 2 días por semana'],['moderada','Moderada · 3 a 4 días por semana'],['alta','Alta · 5 o más días por semana']].map(([v,l])=><button key={v} className={profile.activity===v?'choice selected':'choice'} onClick={()=>updateProfile('activity',v)}><span>{l}</span>{profile.activity===v&&<Check size={17}/>}</button>)}</div><div className="setup-actions"><button className="secondary-btn" onClick={()=>setIntroStep(1)}>Volver</button><button className="primary-btn" onClick={()=>{if(!profile.goal||!profile.activity){notify('Elegí un objetivo y tu nivel de actividad.');return}setIntroStep(3)}}>Continuar <ArrowRight size={16}/></button></div></section>}
+      {introStep===3&&<section className="setup-screen"><div className="setup-progress"><span style={{width:'100%'}}/></div><span className="eyebrow">UN POCO MÁS SOBRE VOS</span><h1>Hagámoslo personal.</h1><p>Contanos si hay algo que Fitia debería tener en cuenta. Todo esto es opcional.</p><div className="setup-fields"><label>Preferencias alimentarias<textarea value={profile.diet} onChange={e=>updateProfile('diet',e.target.value)} placeholder="Ej. vegetariana, sin gluten, como de todo..."/></label><label>Alergias o alimentos que evitás<textarea value={profile.allergies} onChange={e=>updateProfile('allergies',e.target.value)} placeholder="Ej. maní, lactosa, mariscos..."/></label></div><div className="privacy-note"><Activity size={16}/><span>Tu perfil se guarda en este dispositivo. Esta información no reemplaza una evaluación profesional.</span></div><div className="setup-actions"><button className="secondary-btn" onClick={()=>setIntroStep(2)}>Volver</button><button className="primary-btn" onClick={finishOnboarding}>Crear mi espacio <Check size={16}/></button></div></section>}
+    </main><footer className="onboarding-footer">fitia<span className="brand-dot">.</span> <small>Tu bienestar, en equilibrio.</small></footer>
+  </div>
   return <div className="app-shell compact-app">
     <aside className="sidebar"><div className="brand"><div className="brand-mark"><Waves size={21}/></div><span>fitia<span className="brand-dot">.</span></span></div><div className="side-label">TU ESPACIO</div><nav>{tabs.map(({name,icon:Icon,label})=><button key={name} className={'nav-item '+(tab===name?'active':'')} onClick={()=>setTab(name)}><Icon size={18}/><span>{label}</span></button>)}</nav><div className="sidebar-bottom"><div className="side-card"><div className="side-card-icon"><Sparkles size={18}/></div><b>Un hábito a la vez</b><p>La constancia vale más que la perfección.</p></div><button className="nav-item" onClick={()=>{setKeyInput(apiKey);setSettings(true)}}><Settings2 size={18}/> Ajustes</button><div className="user-mini"><div className="avatar">R</div><div><b>Mi espacio</b><small>Datos en este dispositivo</small></div></div></div></aside>
     <main className="main-area"><header className="topbar"><div className="mobile-brand"><div className="brand-mark"><Waves size={18}/></div><b>fitia<span className="brand-dot">.</span></b></div><div className="breadcrumb">Tu espacio <ChevronRight size={14}/><span>{tab}</span></div><div className="top-actions"><button className="icon-btn" onClick={()=>notify('No tenés notificaciones nuevas.')}><Bell size={18}/></button><button className="profile-button" onClick={()=>{setKeyInput(apiKey);setSettings(true)}}><Settings2 size={17}/><span>Ajustes</span><ChevronDown size={14}/></button></div></header>
