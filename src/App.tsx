@@ -40,12 +40,28 @@ function App(){
   useEffect(()=>{localStorage.setItem('fitia.weight',JSON.stringify(weight))},[weight])
   const notify=(s:string)=>{setToast(s);window.setTimeout(()=>setToast(''),2800)}
   const saveKey=()=>{const v=keyInput.trim();if(v)localStorage.setItem('fitia.groqKey',v);else localStorage.removeItem('fitia.groqKey');setApiKey(v);notify(v?'API Key guardada en este dispositivo.':'API Key eliminada.');}
+  const getGroqModels=async(key:string)=>{
+    const res=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:`Bearer ${key}`}})
+    const data=await res.json()
+    if(!res.ok) throw new Error(data?.error?.message || 'Groq no pudo listar los modelos. Revisá tu API Key.')
+    const available=(data.data||[]).filter((m:any)=>m.active!==false).map((m:any)=>m.id)
+    const preferred=['openai/gpt-oss-20b','llama-3.1-8b-instant','llama-3.3-70b-versatile']
+    const matches=preferred.filter(id=>available.includes(id))
+    if(!matches.length) throw new Error('Tu clave no tiene modelos de chat compatibles disponibles. Revisá los permisos en Groq Console.')
+    return matches
+  }
   const callGroq=async(messages:{role:'user'|'assistant'|'system';content:string}[])=>{
     if(!apiKey) throw new Error('Primero agregá tu API Key de Groq en Ajustes.')
-    const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},body:JSON.stringify({model:'llama-3.3-70b-versatile',messages,temperature:0.6,max_tokens:700})})
-    const data=await res.json()
-    if(!res.ok) throw new Error(data?.error?.message || 'No se pudo conectar con Groq.')
-    return data.choices?.[0]?.message?.content || 'No recibí una respuesta.'
+    const models=await getGroqModels(apiKey)
+    let lastError='No se pudo conectar con Groq.'
+    for(const model of models){
+      const res=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json','Authorization':`Bearer ${apiKey}`},body:JSON.stringify({model,messages,temperature:0.6,max_completion_tokens:900})})
+      const data=await res.json()
+      if(res.ok) return data.choices?.[0]?.message?.content || 'No recibí una respuesta.'
+      lastError=data?.error?.message || lastError
+      if(res.status!==400&&res.status!==404) break
+    }
+    throw new Error(lastError)
   }
   const sendChat=async()=>{
     const value=prompt.trim();if(!value||busy)return
@@ -57,7 +73,7 @@ function App(){
   const addMeal=()=>{if(!mealText.trim())return notify('Escribí qué comiste para registrarlo.');setMeals([...meals,{id:Date.now(),name:'Comida',detail:mealText.trim(),kcal:0,time:new Date().toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'})}]);setMealText('');setMealModal(false);notify('Comida guardada en este dispositivo.')}
   const total=meals.reduce((s,m)=>s+m.kcal,0)
   const tabs:{name:Tab;icon:typeof Home;label:string}[]=[{name:'Inicio',icon:Home,label:'Inicio'},{name:'Comidas',icon:Utensils,label:'Comidas'},{name:'IA',icon:Sparkles,label:'IA'},{name:'Perfil',icon:Activity,label:'Perfil'}]
-  const testKey=async()=>{setTesting(true);try{const old=apiKey;const candidate=keyInput.trim();if(!candidate)throw new Error('Pegá tu API Key primero.');const res=await fetch('https://api.groq.com/openai/v1/models',{headers:{Authorization:`Bearer ${candidate}`}});if(!res.ok)throw new Error('Groq rechazó la clave. Revisá que sea correcta.');setApiKey(candidate);localStorage.setItem('fitia.groqKey',candidate);notify('Conexión con Groq verificada.');}catch(e){notify(e instanceof Error?e.message:'No se pudo verificar.')}finally{setTesting(false)}}
+  const testKey=async()=>{setTesting(true);try{const candidate=keyInput.trim();if(!candidate)throw new Error('Pegá tu API Key primero.');const models=await getGroqModels(candidate);setApiKey(candidate);localStorage.setItem('fitia.groqKey',candidate);notify('Conexión verificada. Modelo disponible: '+models[0]);}catch(e){notify(e instanceof Error?e.message:'No se pudo verificar.')}finally{setTesting(false)}}
   if(!onboardingDone) return <div className="onboarding-shell">
     <header className="onboarding-top"><div className="brand"><div className="brand-mark"><Waves size={21}/></div><span>fitia<span className="brand-dot">.</span></span></div><span className="onboarding-step">{introStep===0?'BIENVENIDA':`PASO ${introStep} DE 3`}</span></header>
     <main className="onboarding-main">
