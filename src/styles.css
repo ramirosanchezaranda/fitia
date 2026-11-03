@@ -12,3 +12,52 @@
 /* First-run onboarding */
 .onboarding-shell{min-height:100dvh;display:flex;flex-direction:column;position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#b6e86d12,transparent 42%),#090a0c}.onboarding-shell:before{content:"";position:absolute;width:520px;height:520px;border:1px solid #c4f06b0c;border-radius:50%;top:8%;left:50%;transform:translateX(-50%);pointer-events:none}.onboarding-top{height:82px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(22px,7vw,90px);border-bottom:1px solid var(--line);z-index:1}.onboarding-top .brand{padding:0}.onboarding-step{font-size:9px;letter-spacing:1.8px;color:#818791;font-weight:700}.onboarding-main{width:min(100% - 36px,520px);margin:auto;z-index:1;padding:45px 0 55px}.intro-screen{text-align:center;display:flex;flex-direction:column;align-items:center}.intro-orbit{width:170px;height:170px;border:1px solid #c4f06b24;border-radius:50%;display:grid;place-items:center;position:relative;margin:0 auto 42px;box-shadow:0 0 75px #c4f06b0b,inset 0 0 45px #c4f06b08;animation:orbit-in 1s ease both}.intro-orbit:before,.intro-orbit:after{content:"";position:absolute;border:1px solid #c4f06b17;border-radius:50%;inset:15px}.intro-orbit:after{inset:31px;border-color:#c4f06b20}.intro-orbit-inner{width:76px;height:76px;border-radius:25px;display:grid;place-items:center;background:linear-gradient(145deg,#d4f58d,#91c34b);color:#1b260d;box-shadow:0 0 45px #c4f06b45}.orbit-dot{position:absolute;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px #c4f06b}.dot-one{top:22px;right:25px}.dot-two{bottom:32px;left:11px;width:5px;height:5px}.dot-three{bottom:17px;right:46px;width:4px;height:4px}.intro-screen h1,.setup-screen h1{font:700 clamp(34px,7vw,48px)/1.08 Manrope,sans-serif;letter-spacing:-2px;margin:15px 0}.intro-screen h1 em{font-style:normal;color:var(--accent)}.intro-screen>p,.setup-screen>p{max-width:430px;color:#9298a1;font-size:13px;line-height:1.8;margin:8px auto 27px}.onboarding-cta{min-width:190px;justify-content:center;padding:14px 20px;font-size:12px}.intro-screen>small{font-size:10px;color:#666d76;margin-top:15px}.onboarding-footer{text-align:center;padding:20px;border-top:1px solid var(--line);font:700 13px Manrope;color:#d5d7db;z-index:1}.onboarding-footer small{font:400 10px 'DM Sans';color:#777d86;margin-left:6px}.setup-screen{animation:setup-in .4s ease both}.setup-progress{height:3px;background:#ffffff12;border-radius:5px;margin-bottom:35px;overflow:hidden}.setup-progress span{display:block;height:100%;background:var(--accent);border-radius:5px;transition:width .35s ease}.setup-screen h1{font-size:36px;margin:12px 0}.setup-screen>p{margin:8px 0 24px;max-width:none;font-size:12px}.setup-fields{display:grid;gap:15px}.setup-fields label,.choice-group>label{display:grid;gap:8px;color:#c4c8ce;font-size:11px;font-weight:600}.setup-fields input,.setup-fields select,.setup-fields textarea{width:100%;background:#111417;border:1px solid #ffffff16;border-radius:10px;padding:13px 14px;color:#f4f4f5;outline:none;font-size:12px;min-width:0}.setup-fields input:focus,.setup-fields select:focus,.setup-fields textarea:focus{border-color:#c4f06b70;box-shadow:0 0 0 3px #c4f06b0d}.setup-fields input::placeholder,.setup-fields textarea::placeholder{color:#626a74}.setup-fields textarea{min-height:90px;resize:vertical}.setup-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.setup-actions{display:flex;justify-content:space-between;gap:10px;margin-top:25px}.setup-actions .primary-btn{min-width:145px;justify-content:center}.setup-actions .secondary-btn{border:1px solid var(--line);background:#ffffff06;border-radius:10px;padding:10px 17px;color:#c4c8ce;font-size:11px}.choice-group{display:grid;gap:8px;margin:20px 0}.choice-group>label{margin-bottom:3px}.choice{width:100%;display:flex;align-items:center;justify-content:space-between;text-align:left;padding:13px 14px;border:1px solid #ffffff14;background:#111417;border-radius:10px;color:#bfc4cb;font-size:11px;transition:.2s}.choice.selected{border-color:#c4f06b70;background:#c4f06b0c;color:#e4f4ca}.choice.selected svg{color:var(--accent)}.privacy-note{display:flex;gap:10px;padding:12px;border-radius:10px;background:#c4f06b09;border:1px solid #c4f06b1b;color:#b5c19f;font-size:10px;line-height:1.6;margin-top:18px}.privacy-note svg{flex-shrink:0;color:var(--accent)}@keyframes orbit-in{from{opacity:0;transform:scale(.86) rotate(-12deg)}to{opacity:1;transform:scale(1) rotate(0)}}@keyframes setup-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:600px){.onboarding-top{height:68px;padding:0 20px}.onboarding-main{padding:32px 0 38px;width:calc(100% - 38px)}.intro-orbit{width:145px;height:145px;margin-bottom:34px}.intro-screen h1{font-size:39px}.setup-screen h1{font-size:31px}.setup-progress{margin-bottom:28px}.setup-fields{gap:13px}}
+
+
+/* Dashboard cards refresh — editorial, colorful and mobile-first */
+.compact-summary{grid-template-columns:1.08fr .92fr;gap:16px;align-items:stretch}
+.compact-calories,.compact-water{position:relative;overflow:hidden;min-height:205px;padding:22px;border-radius:22px;isolation:isolate}
+.compact-calories{background:linear-gradient(135deg,#20291a 0%,#151a14 62%,#111512 100%);border:1px solid #c4f06b30}
+.compact-calories:after{content:"";position:absolute;z-index:-1;width:190px;height:190px;border:1px solid #c4f06b20;border-radius:50%;right:-58px;top:35px;box-shadow:0 0 0 17px #c4f06b08,0 0 0 36px #c4f06b05}
+.compact-calories .compact-label .section-kicker{color:#c5df9c}
+.compact-calories .icon-tile{background:#c4f06b1d;color:#d3f78b}
+.compact-calories .compact-number{font:750 39px Manrope,sans-serif;letter-spacing:-1.8px;margin:18px 0 13px}
+.compact-calories .compact-track{height:8px;background:#ffffff16;max-width:88%}
+.compact-calories .compact-track span{background:linear-gradient(90deg,#a6d94e,#d7ff91)}
+.compact-calories .compact-foot{max-width:90%;margin-top:13px}
+.compact-calories .compact-foot b{color:#d9f5aa}
+.compact-calories .tiny-note{max-width:88%;color:#87927a}
+.compact-water{background:linear-gradient(145deg,#17242a,#12191e 75%);border:1px solid #75c6ee2a}
+.compact-water .section-kicker{color:#a2cfe3}
+.compact-water .icon-tile{background:#72c1f01c;color:#82d0f5}
+.compact-water .compact-number{font:700 31px Manrope,sans-serif;margin:20px 0 14px}
+.compact-water .compact-number small{font-size:11px}
+.compact-water .compact-glasses{gap:6px;flex-wrap:wrap}
+.compact-water .compact-glasses .glass{flex:1;min-width:22px;max-width:35px;height:34px;border-radius:9px;background:#ffffff08;border-color:#ffffff19}
+.compact-water .compact-glasses .glass.filled{background:#72c1f033;color:#9cddfa;border-color:#72c1f060}
+.compact-water .compact-foot{flex-direction:row;align-items:center;margin-top:15px}
+.compact-water .compact-foot button{padding:7px 10px;border-radius:20px;background:#72c1f018;color:#a8def7}
+.compact-meals{margin-top:30px;padding:20px 21px 17px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(145deg,#141719,#101214)}
+.compact-meals .section-header{margin-bottom:17px}
+.compact-meals .section-header h2{font-size:21px}
+.compact-meals .meal-list{border:0;background:transparent;overflow:visible}
+.compact-meals .meal-row{border:1px solid #ffffff0d;background:#ffffff04;border-radius:14px;margin-bottom:8px;padding:12px}
+.compact-meals .meal-emoji{background:#c4f06b12}
+.compact-meals .add-meal-wide{border:1px dashed #c4f06b45;background:#c4f06b09;border-radius:13px;margin-top:12px;padding:14px;color:#d0f28c}
+.compact-meals .empty-copy{border:1px dashed #ffffff18;border-radius:13px;padding:18px;margin:0;color:#858c95;text-align:center;font-size:11px}
+.compact-tip{margin-top:16px;border-radius:18px;padding:17px 19px;background:linear-gradient(110deg,#242b19,#151a13);border:1px solid #c4f06b2c}
+.compact-tip>svg{width:22px;height:22px}
+.compact-tip b{font-size:12px}
+.compact-tip small{font-size:10px}
+@media(max-width:760px){
+ .compact-summary{grid-template-columns:1fr;gap:12px}
+ .compact-calories,.compact-water{min-height:unset;padding:19px 20px}
+ .compact-calories .compact-number{font-size:36px;margin:13px 0}
+ .compact-calories:after{right:-35px;top:12px}
+ .compact-water .compact-number{font-size:29px;margin:12px 0}
+ .compact-water .compact-glasses{flex-wrap:nowrap}
+ .compact-water .compact-glasses .glass{max-width:none;height:32px}
+ .compact-meals{padding:17px 15px 14px;margin-top:22px}
+ .compact-meals .section-header h2{font-size:19px}
+ .compact-tip{padding:15px}
+}
