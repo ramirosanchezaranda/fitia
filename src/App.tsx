@@ -29,7 +29,7 @@ function App(){
   const updateProfile=(key:string,value:string)=>setProfile((p:any)=>({...p,[key]:value}))
   const finishOnboarding=()=>{
     if(!profile.name.trim()||!profile.age||!profile.height||!profile.weight||!profile.goal||!profile.activity){notify('Completá los campos obligatorios.');return}
-    localStorage.setItem('fitia.profile',JSON.stringify(profile))
+    setMeals([]);setWater(0);localStorage.setItem('fitia.meals','[]');localStorage.setItem('fitia.water','0');localStorage.setItem('fitia.profile',JSON.stringify(profile))
     localStorage.setItem('fitia.weight',JSON.stringify(profile.weight))
     localStorage.setItem('fitia.onboardingComplete','true')
     setWeight(profile.weight);setOnboardingDone(true);notify('Tu espacio está listo. ¡Bienvenido a Fitia!')
