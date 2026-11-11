@@ -62,7 +62,6 @@ export default function FitiaApp(){
  const dailyCalorieTarget=Math.max(profile.sex==='Hombre'?1500:1200,Math.round(estimatedMaintenance*.85/50)*50)
  const remainingCalories=dailyCalorieTarget-todayConsumed
  const mealCalorieGuide:Record<string,number>={desayuno:Math.round(dailyCalorieTarget*.2),almuerzo:Math.round(dailyCalorieTarget*.3),merienda:Math.round(dailyCalorieTarget*.15),cena:Math.round(dailyCalorieTarget*.3),'desayuno de mañana':Math.round(dailyCalorieTarget*.2)}
- const nextMealBudget=remainingCalories>0?Math.min(mealCalorieGuide[(nextMealLabel||'').toLowerCase()]||450,Math.max(150,remainingCalories/((nextMealLabel==='Merienda'?2:nextMealLabel==='Desayuno de mañana'?4:1)))):mealCalorieGuide[(nextMealLabel||'').toLowerCase()]||450
  const dailyNet=todayConsumed-todayBurned
  const progress=Math.max(0,Math.min(100,(profile.startWeight-currentWeight)/(profile.startWeight-profile.goalWeight)*100))
  const orderedWeights=useMemo(()=>[...weights].sort((a,b)=>a.date.localeCompare(b.date)),[weights])
@@ -179,6 +178,7 @@ export default function FitiaApp(){
  }
  const nextMeal=nextMealContext()
  const nextMealLabel=nextMeal.label
+ const nextMealBudget=remainingCalories>0?Math.min(mealCalorieGuide[(nextMealLabel||'').toLowerCase()]||450,Math.max(150,remainingCalories/((nextMealLabel==='Merienda'?2:nextMealLabel==='Desayuno de mañana'?4:1)))):mealCalorieGuide[(nextMealLabel||'').toLowerCase()]||450
  const generateNextMealIdeas=async()=>{
   if(mealIdeaBusy)return
   if(!apiKey){setSettings(true);return notify('Conectá Groq para personalizar las recomendaciones.')}
