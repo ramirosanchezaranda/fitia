@@ -54,13 +54,14 @@ export default function FitiaApp(){
   if(!matches.length)throw new Error('No encontramos un modelo compatible activo en tu cuenta.')
   return matches
  }
- const groq=async(messages:any[],vision=false)=>{
+ const groq=async(messages:any[],vision=false,jsonMode=true)=>{
   if(!apiKey)throw new Error('Configurá tu API Key de Groq en Ajustes.')
   const available=await getModels(apiKey),models=vision?available.filter(x=>x.startsWith('qwen/qwen3.')):available
   if(!models.length)throw new Error('Tu cuenta no muestra un modelo de visión compatible. Podés registrar por texto.')
   let lastError='No se pudo completar el análisis.'
   for(const model of models){
-   const response=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify({model,messages,temperature:.2,max_completion_tokens:1200,response_format:{type:'json_object'}})})
+   const payload:any={model,messages,temperature:.2,max_completion_tokens:1200};if(jsonMode)payload.response_format={type:'json_object'}
+   const response=await fetch('https://api.groq.com/openai/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+apiKey},body:JSON.stringify(payload)})
    const data=await response.json()
    if(response.ok)return data.choices?.[0]?.message?.content||'{}'
    lastError=data?.error?.message||lastError
@@ -89,7 +90,7 @@ export default function FitiaApp(){
  const saveMood=()=>{setMoods(current=>[{id:makeId(),date:today(),time:now(),emotion,hunger,reason,after,note:moodNote},...current]);setMoodNote('');notify('Registro emocional guardado.')}
  const saveWeight=()=>{const value=Number(weightInput.replace(',','.'));if(!Number.isFinite(value)||value<25||value>350)return notify('Ingresá un peso válido.');setWeights(current=>[...current.filter(x=>x.date!==today()),{id:makeId(),date:today(),kg:value,note:weightNote}]);setWeightInput('');setWeightNote('');notify('Peso actualizado.')}
  const dictate=()=>{const w=window as any,Speech=w.SpeechRecognition||w.webkitSpeechRecognition;if(!Speech)return notify('Usá el micrófono del teclado de Android.');const rec=new Speech();rec.lang='es-AR';rec.onresult=(event:any)=>setFood(current=>(current?current+' ':'')+event.results[0][0].transcript);rec.onerror=()=>notify('No se pudo reconocer la voz.');rec.start()}
- const ask=async()=>{if(!question.trim()||busy)return;setBusy(true);setAnswer('');try{const context='Perfil: hombre, 30 años, 172 cm, peso inicial 115 kg, objetivo 85 kg; evita banana; actividad baja. Busca bajar de peso sin dietas extremas y está registrando alimentación, movimiento y bienestar.';setAnswer(await groq([{role:'system',content:'Sos Fitia, asistente de hábitos saludables. Hablá en español rioplatense, con empatía y sin juzgar. No diagnostiques ni prescribas. No sugieras dietas extremas ni compensaciones. Evitá tablas Markdown. Las calorías son aproximadas. Contexto: '+context},{role:'user',content:question}]))}catch(error){notify(error instanceof Error?error.message:'Error de conexión.')}finally{setBusy(false)}}
+ const ask=async()=>{if(!question.trim()||busy)return;setBusy(true);setAnswer('');try{const context='Perfil: hombre, 30 años, 172 cm, peso inicial 115 kg, objetivo 85 kg; evita banana; actividad baja. Busca bajar de peso sin dietas extremas y está registrando alimentación, movimiento y bienestar.';setAnswer(await groq([{role:'system',content:'Sos Fitia, asistente de hábitos saludables. Hablá en español rioplatense, con empatía y sin juzgar. No diagnostiques ni prescribas. No sugieras dietas extremas ni compensaciones. Evitá tablas Markdown. Las calorías son aproximadas. Contexto: '+context},{role:'user',content:question}],false,false))}catch(error){notify(error instanceof Error?error.message:'Error de conexión.')}finally{setBusy(false)}}
  const exportBackup=()=>{const data={app:'Fitia',version:2,profile,meals,activities,moods,weights,exportedAt:new Date().toISOString()},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='fitia-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
  const importBackup=async(file?:File)=>{if(!file)return;try{const data=JSON.parse(await file.text());if(data.app!=='Fitia'||!Array.isArray(data.meals)||!Array.isArray(data.weights))throw new Error('El archivo no es un respaldo válido.');if(!window.confirm('La importación reemplazará los registros actuales. ¿Continuar?'))return;setProfile({...defaults,...data.profile});setMeals(data.meals);setActivities(data.activities||[]);setMoods(data.moods||[]);setWeights(data.weights);notify('Respaldo importado.')}catch(error){notify(error instanceof Error?error.message:'No se pudo importar.')}}
  const nav:{id:HealthTab;icon:any;label:string}[]=[{id:'Inicio',icon:Home,label:'Inicio'},{id:'Comidas',icon:Utensils,label:'Comidas'},{id:'Actividad',icon:Footprints,label:'Actividad'},{id:'Bienestar',icon:Heart,label:'Bienestar'},{id:'Evolución',icon:TrendingDown,label:'Evolución'}]
