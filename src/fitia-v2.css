@@ -1,0 +1,144 @@
+/* Fitia v2 dashboard and tracking views */
+.fitia-v2 .fitia-content{max-width:1120px;padding-top:34px}
+.fitia-v2 .page-heading{align-items:center}
+.fitia-v2 .settings-pill{display:flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:22px;padding:9px 13px;background:#ffffff06;color:#cbd0d5;font-size:11px}
+.today-chip{display:flex;align-items:center;gap:6px;color:#aab1b8;font-size:11px;white-space:nowrap}
+.fitia-hero-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:15px}
+.fitia-card{border:1px solid var(--line);border-radius:19px;background:linear-gradient(145deg,#15191b,#101315);padding:21px;min-width:0}
+.weight-hero{background:radial-gradient(ellipse at 90% 10%,#c4f06b17,transparent 50%),linear-gradient(145deg,#1d2519,#121713);border-color:#c4f06b30}
+.fitia-card-top,.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.fitia-kicker{font-size:9px;letter-spacing:1.5px;font-weight:700;color:#929b91}
+.fitia-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:#c4f06b15;color:#c4f06b;flex-shrink:0}
+.weight-hero-number{font:750 clamp(42px,6vw,64px)/1 Manrope,sans-serif;letter-spacing:-3px;margin:20px 0 14px}
+.weight-hero-number small{font:500 14px 'DM Sans';letter-spacing:0;color:#9ba58f;margin-left:8px}
+.weight-hero-bottom,.progress-labels{display:flex;justify-content:space-between;gap:10px;color:#aeb7a3;font-size:10px}
+.progress-track{height:8px;border-radius:20px;background:#ffffff12;margin:12px 0 8px;overflow:hidden}
+.progress-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#9ecf55,#d9f59a)}
+.progress-labels{color:#7e8975;font-size:9px}
+.daily-card{display:grid;align-content:start;gap:15px}
+.daily-stat{display:flex;align-items:baseline;gap:10px}
+.daily-stat b{font:700 26px Manrope;color:#f4f6f0;min-width:34px}
+.daily-stat span{font-size:11px;color:#a0a6a0}
+.fitia-two-col{display:grid;grid-template-columns:1.2fr 1fr;gap:15px;margin-top:15px;align-items:start}
+.section-card{padding:19px}
+.section-head h2,.form-card h2{font:650 18px Manrope;margin:6px 0 0;letter-spacing:-.4px}
+.section-head p{font-size:11px;color:var(--muted);line-height:1.5;margin:7px 0 0}
+.inline-action{display:flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--accent);font-size:10px;white-space:nowrap}
+.log-row{display:flex;align-items:flex-start;gap:11px;padding:13px 0;border-bottom:1px solid #ffffff0c;min-width:0}
+.log-row:last-child{border-bottom:0}
+.log-symbol{width:33px;height:33px;border-radius:10px;background:#c4f06b12;color:#c4f06b;display:grid;place-items:center;flex-shrink:0}
+.log-main{flex:1;min-width:0}
+.log-main b{font-size:11px;color:#e8ebe5}
+.log-main p{font-size:10px;line-height:1.5;color:#a0a6a0;margin:4px 0;overflow-wrap:anywhere}
+.log-main small{font-size:9px;color:#727b75}
+.delete-btn{border:0;background:transparent;color:#737b78;padding:5px}
+.empty-state{padding:14px 0;color:#858d87;font-size:11px;line-height:1.6}
+.wellbeing-mini{display:flex;gap:10px;padding:13px 0;border-bottom:1px solid #ffffff0c}
+.emotion-dot{width:8px;height:8px;border-radius:50%;background:#d9bd7a;margin-top:5px;flex-shrink:0}
+.wellbeing-mini b{font-size:11px}
+.wellbeing-mini p{font-size:10px;color:#a0a6a0;line-height:1.5;margin:4px 0}
+.wellbeing-mini small{font-size:9px;color:#727b75}
+.quick-entry{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:15px}
+.quick-entry h2{font:650 17px Manrope;margin:6px 0}
+.quick-entry p{font-size:10px;color:var(--muted);margin:0}
+.quick-actions{display:flex;gap:8px;flex-wrap:wrap}
+.quick-actions button,.input-tools button{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:#ffffff05;border-radius:10px;padding:10px 12px;color:#d6dfca;font-size:10px}
+.quick-actions button svg{color:var(--accent)}
+.fitia-note,.support-note{display:flex;gap:10px;align-items:flex-start;padding:13px 15px;margin-top:14px;border-radius:12px;border:1px solid #c4f06b22;background:#c4f06b08;color:#c4f06b}
+.fitia-note span,.support-note span{font-size:10px;line-height:1.6;color:#b8c1ae}
+.form-card{max-width:850px;margin:0 auto 14px;padding:23px}
+.form-card>.section-head{align-items:flex-start;margin-bottom:20px}
+.connect-banner{display:flex;align-items:center;gap:10px;padding:12px;background:#c4f06b0a;border:1px solid #c4f06b24;border-radius:11px;color:var(--accent);margin-bottom:12px}
+.connect-banner span{font-size:10px;color:#bac4ad;flex:1;line-height:1.5}
+.connect-banner button{border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:700}
+.fitia-textarea,.full-label textarea{width:100%;resize:vertical;min-height:112px;border:1px solid #ffffff18;background:#0b0e0f;color:#f1f3ef;border-radius:13px;padding:14px;outline:0;font:12px/1.6 'DM Sans',sans-serif}
+.fitia-textarea:focus,.full-label textarea:focus{border-color:#c4f06b70}
+.fitia-textarea::placeholder,.full-label textarea::placeholder{color:#69716c}
+.input-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:11px 0 17px}
+.input-tools span{font-size:9px;color:#727b75;margin-left:auto}
+.input-tools button{padding:8px 10px}
+.mini-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.mini-fields label,.full-label,.weight-entry label{display:grid;gap:7px;color:#aeb6ad;font-size:10px;min-width:0}
+.mini-fields input,.mini-fields select,.full-label input,.full-label textarea,.weight-entry input,.fitia-key{width:100%;min-width:0;background:#0b0e0f;border:1px solid #ffffff16;border-radius:10px;color:#f0f2ee;padding:11px 12px;outline:0;font-size:11px}
+.mini-fields select option{background:#111}
+.form-actions{display:flex;justify-content:flex-end;gap:9px;flex-wrap:wrap;margin-top:14px}
+.primary-action,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:11px 15px;font-size:10px;font-weight:700}
+.primary-action{border:0;background:linear-gradient(145deg,#d4f58d,#a9d95b);color:#18210d}
+.primary-action:disabled{opacity:.5;cursor:wait}
+.secondary-action{border:1px solid var(--line);background:#ffffff05;color:#d0d6cb}
+.full-width{width:100%;margin-top:6px}
+.food-preview{margin-top:18px;padding:17px;border:1px solid #c4f06b36;background:#c4f06b08;border-radius:14px}
+.preview-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.preview-head h3{font:650 16px Manrope;margin:6px 0}
+.preview-head button{border:0;background:transparent;color:#aab3a4}
+.food-preview>p{font-size:11px;line-height:1.6;color:#b8c1b0}
+.nutrition-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.nutrition-grid>div{display:grid;gap:4px;padding:10px 8px;border-radius:10px;background:#ffffff08;text-align:center}
+.nutrition-grid b{font:700 17px Manrope;color:#eff8df}
+.nutrition-grid small{font-size:9px;color:#9da797}
+.estimate-note,.privacy-copy{font-size:9px;line-height:1.6;color:#849083;margin:12px 0}
+.image-preview{display:flex;align-items:center;gap:10px;padding:9px;border:1px solid var(--line);border-radius:11px;margin:10px 0}
+.image-preview img{width:58px;height:58px;object-fit:cover;border-radius:8px}
+.image-preview div{display:grid;gap:4px;flex:1;min-width:0}
+.image-preview b{font-size:10px;overflow-wrap:anywhere}
+.image-preview small{font-size:9px;color:#899187;line-height:1.4}
+.image-preview button{border:0;background:transparent;color:#aab0a8}
+.recent-logs{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}
+.recent-logs .section-head{margin-bottom:8px}
+.recent-logs .section-head h2{font:650 14px Manrope;margin:0}
+.activity-highlight{display:flex;align-items:baseline;gap:9px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin:15px 0}
+.activity-highlight b{font:700 28px Manrope;color:#d9f3a5}
+.activity-highlight span{font-size:11px;color:#a4ad9d}
+.activity-highlight small{margin-left:auto;font-size:9px;color:#808a7b}
+.full-label{margin:12px 0}
+.full-label textarea{min-height:95px}
+.weight-entry{display:grid;grid-template-columns:1fr 1.2fr auto;gap:10px;align-items:end;margin:17px 0}
+.weight-chart{margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:13px;background:#0d1011}
+.weight-bars{height:175px;display:flex;align-items:flex-end;gap:12px;padding:14px 5px 0;overflow-x:auto}
+.weight-bar-item{min-width:45px;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:5px;height:100%}
+.weight-bar{width:25px;max-height:125px;min-height:14px;background:linear-gradient(0deg,#9acb50,#d7f69a);border-radius:6px 6px 2px 2px}
+.weight-bar-item b{font-size:9px}
+.weight-bar-item small{font-size:8px;color:#858e82;white-space:nowrap}
+.weight-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:15px}
+.weight-stats div{display:grid;gap:5px;padding:12px;border:1px solid var(--line);border-radius:10px}
+.weight-stats span{font-size:9px;color:#8e9789}
+.weight-stats b{font:650 15px Manrope}
+.assistant-fab{position:fixed;right:23px;bottom:24px;z-index:8;display:flex;align-items:center;gap:8px;border:1px solid #c4f06b44;border-radius:24px;padding:11px 15px;background:#1a2415;color:#d9f5aa;box-shadow:0 9px 35px #0009;font-size:10px}
+.fitia-settings{max-height:90dvh;overflow:auto}
+.fitia-chat-modal{width:min(560px,100%);display:grid;gap:12px}
+.assistant-message{max-height:45dvh;overflow:auto;white-space:pre-wrap;line-height:1.6;font-size:11px;color:#d7ddd2;padding:12px;background:#ffffff08;border-radius:10px}
+@media(max-width:760px){
+ .fitia-v2 .fitia-content{padding:24px 15px}
+ .fitia-v2 .page-heading{gap:10px}
+ .fitia-v2 .settings-pill{display:none}
+ .fitia-hero-grid,.fitia-two-col{grid-template-columns:1fr;gap:11px}
+ .fitia-card{padding:16px;border-radius:16px}
+ .weight-hero-number{font-size:49px}
+ .daily-card{grid-template-columns:repeat(3,1fr);gap:8px;padding:14px}
+ .daily-card .fitia-card-top{grid-column:1/-1}
+ .daily-stat{display:grid;gap:3px;align-content:start}
+ .daily-stat b{font-size:21px}
+ .daily-stat span{font-size:9px;line-height:1.3}
+ .quick-entry{display:block}
+ .quick-actions{margin-top:13px}
+ .quick-actions button{flex:1;justify-content:center;padding:10px 7px}
+ .form-card{padding:16px}
+ .mini-fields{grid-template-columns:1fr}
+ .nutrition-grid{gap:5px}
+ .nutrition-grid>div{padding:9px 4px}
+ .nutrition-grid b{font-size:15px}
+ .weight-entry{grid-template-columns:1fr 1fr}
+ .weight-entry button{grid-column:1/-1}
+ .activity-highlight{flex-wrap:wrap}
+ .activity-highlight small{width:100%;margin-left:0}
+ .assistant-fab{bottom:82px;right:13px}
+ .today-chip{font-size:9px}
+}
+@media(max-width:390px){
+ .fitia-v2 .fitia-content{padding-left:12px;padding-right:12px}
+ .daily-card{gap:5px;padding:12px}
+ .daily-stat b{font-size:19px}
+ .quick-actions{gap:5px}
+ .quick-actions button{font-size:9px}
+ .nutrition-grid small{font-size:8px}
+}
