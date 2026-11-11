@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Activity, ArrowRight, Brain, Camera, Check, ChevronRight, Footprints, Heart, Home, Mic, Plus, Scale, Settings, Sparkles, Trash2, Utensils, Waves, X, Calendar, TrendingDown } from 'lucide-react'
-import type { HealthTab, WeightEntry, ActivityEntry, MoodEntry, FoodEntry } from './health-types'
+import type { HealthTab, WeightEntry, ActivityEntry, MoodEntry, FoodEntry, FoodItem } from './health-types'
 
 type Profile = { age:number; sex:string; height:number; startWeight:number; goalWeight:number; avoid:string[] }
 type Draft = Omit<FoodEntry,'id'|'date'|'time'>
@@ -90,7 +90,7 @@ export default function FitiaApp(){
    const parsed=JSON.parse(raw.trim().replace(/^```(?:json)?\\s*/i,'').replace(/\\s*```$/,''))
    const num=(value:any)=>value===null||value===undefined||!Number.isFinite(Number(value))?null:Math.max(0,Math.round(Number(value)))
    const items=Array.isArray(parsed.items)?parsed.items.map((x:any,index:number)=>({id:makeId()+index,name:String(x.name||'Alimento'),amount:String(x.amount||'Cantidad no especificada'),calories:num(x.calories),protein:num(x.protein),carbs:num(x.carbs),fat:num(x.fat)})):[]
-   const total=(key:'calories'|'protein'|'carbs'|'fat')=>items.length?items.reduce((sum,x)=>sum+(x[key]??0),0):num(parsed[key])
+   const total=(key:'calories'|'protein'|'carbs'|'fat')=>items.length?items.reduce((sum:number,x:FoodItem)=>sum+(x[key]??0),0):num(parsed[key])
    setDraft({title:String(parsed.title||'Comida registrada'),description:String(parsed.description||food||'Alimentos visibles en la foto'),calories:total('calories'),protein:total('protein'),carbs:total('carbs'),fat:total('fat'),portion:String(parsed.portion||'Porción no especificada'),confidence:['alta','media','baja'].includes(parsed.confidence)?parsed.confidence:'baja',source:photo?'Foto':'IA',emotion:foodEmotion,hunger:foodHunger,items,notes:String(parsed.notes||''),breakdown:items.map(x=>x.name+' · '+x.amount+' · '+(x.calories===null?'kcal s/d':x.calories+' kcal'))})
    notify('Análisis listo. Revisá antes de guardar.')
   }catch(error){notify(error instanceof Error?error.message:'No se pudo analizar.')}
