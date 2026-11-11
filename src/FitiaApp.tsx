@@ -189,11 +189,11 @@ export default function FitiaApp(){
   finally{setMealIdeaBusy(false)}
  }
  const rateMealIdea=(idea:{name:string},rating:'like'|'dislike')=>{
-  setMealFeedback(current=>[{name:idea.name,rating,date:today(),mealType:nextMealLabel},...current.filter(x=>x.name!==idea.name)].slice(0,60))
+  const entry:{name:string;rating:'like'|'dislike'|'chosen';date:string;mealType:string}={name:idea.name,rating,date:today(),mealType:nextMealLabel};setMealFeedback(current=>[entry,...current.filter(x=>x.name!==idea.name)].slice(0,60))
   notify(rating==='like'?'Anotado: vamos a priorizar comidas parecidas.':'Anotado: vamos a evitar sugerencias parecidas.')
  }
  const useMealIdea=(idea:{name:string;description:string})=>{
-  setMealFeedback(current=>[{name:idea.name,rating:'chosen',date:today(),mealType:nextMealLabel},...current.filter(x=>x.name!==idea.name)].slice(0,60))
+  const entry:{name:string;rating:'like'|'dislike'|'chosen';date:string;mealType:string}={name:idea.name,rating:'chosen',date:today(),mealType:nextMealLabel};setMealFeedback(current=>[entry,...current.filter(x=>x.name!==idea.name)].slice(0,60))
   setFood('Quiero preparar: '+idea.name+'. '+idea.description);setDraft(null);setPhoto(null);setTab('Comidas');notify('Idea cargada. Fitia recordará que la elegiste; confirmala cuando la comas.')
  }
  const exportBackup=()=>{const data={app:'Fitia',version:4,profile,meals,activities,moods,weights,foodPrefs,foodChat,mealFeedback,exportedAt:new Date().toISOString()},url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='fitia-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url)}
