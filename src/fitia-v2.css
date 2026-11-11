@@ -142,3 +142,28 @@
  .quick-actions button{font-size:9px}
  .nutrition-grid small{font-size:8px}
 }
+
+/* Conversational food coach embedded in Comidas */
+.food-coach{margin-top:23px;padding-top:22px;border-top:1px solid var(--line)}
+.food-coach-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
+.food-coach-head h2{font:650 19px Manrope;margin:7px 0 5px;letter-spacing:-.4px}
+.food-coach-head p{font-size:11px;line-height:1.6;color:#929b91;max-width:560px;margin:0}
+.food-preferences-label{display:grid;gap:8px;font-size:10px;color:#b8c1b4;margin-bottom:15px}
+.food-preferences-label textarea,.food-chat-compose textarea{width:100%;resize:vertical;background:#0b0e0f;border:1px solid #ffffff18;color:#f1f3ef;border-radius:11px;padding:12px;outline:0;font:11px/1.6 'DM Sans',sans-serif}
+.food-preferences-label textarea:focus,.food-chat-compose textarea:focus{border-color:#c4f06b70}
+.food-preferences-label textarea::placeholder,.food-chat-compose textarea::placeholder{color:#69716c}
+.food-chat-messages{display:flex;flex-direction:column;gap:10px;max-height:360px;overflow-y:auto;padding:13px;border:1px solid var(--line);border-radius:13px;background:#0c0f10}
+.food-chat-empty{display:flex;align-items:flex-start;gap:10px;color:#c4f06b}
+.food-chat-empty p{font-size:10px;line-height:1.6;color:#929b91;margin:0}
+.food-chat-bubble{max-width:88%;padding:10px 12px;border-radius:12px}
+.food-chat-bubble.user{align-self:flex-end;background:#29351f;border:1px solid #c4f06b24}
+.food-chat-bubble.assistant{align-self:flex-start;background:#171c1d;border:1px solid #ffffff10}
+.food-chat-bubble small{font-size:9px;font-weight:700;color:#c4f06b}
+.food-chat-bubble p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:11px;line-height:1.65;color:#e0e5dc;margin:5px 0 0}
+.food-chat-compose{display:flex;align-items:stretch;gap:9px;margin-top:10px}
+.food-chat-compose textarea{min-height:48px;flex:1}
+.food-chat-compose .primary-action{align-self:stretch;min-width:95px}
+.food-chat-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}
+.food-chat-foot span{font-size:9px;color:#717b70}
+.food-chat-foot button{border:0;background:transparent;color:#9ba58f;font-size:9px}
+@media(max-width:600px){.food-coach{margin-top:18px;padding-top:18px}.food-chat-compose{flex-direction:column}.food-chat-compose .primary-action{width:100%;min-height:42px}.food-chat-bubble{max-width:96%}.food-chat-messages{max-height:420px}.food-coach-head h2{font-size:17px}}
