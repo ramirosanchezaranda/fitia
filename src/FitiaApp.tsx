@@ -12,8 +12,8 @@ const dateText=(d:string)=>new Date(d+'T12:00:00').toLocaleDateString('es-AR',{d
 const defaults:Profile={age:30,sex:'Hombre',height:172,startWeight:115,goalWeight:85,avoid:['banana']}
 const startDate='2026-11-10'
 const starterFood:FoodEntry[]=[{id:'starter-food',date:startDate,time:'21:00',title:'Comida principal · detalle pendiente',description:'Comí rápido, repetí dos veces y la segunda porción fue igual de grande que la primera.',calories:null,protein:null,carbs:null,fat:null,portion:'Cantidades no especificadas',confidence:'Sin estimar',source:'Manual',emotion:'Estrés',hunger:'Algo de hambre física'}]
-const starterActivity:ActivityEntry[]=[{id:'starter-walk',date:startDate,type:'Caminata',minutes:10,intensity:'Suave',note:'Primer registro'}]
-const starterMood:MoodEntry[]=[{id:'starter-mood',date:startDate,emotion:'Estrés',hunger:'Algo de hambre física',reason:'Buscar bienestar y desconexión',after:'Comí y me sentí mejor',note:'Registro inicial: la comida me ayudó a desconectarme del estrés.'}]
+const starterActivity:ActivityEntry[]=[{id:'starter-walk',date:startDate,time:'18:00',type:'Caminata',minutes:10,intensity:'Suave',note:'Primer registro'}]
+const starterMood:MoodEntry[]=[{id:'starter-mood',date:startDate,time:'21:10',emotion:'Estrés',hunger:'Algo de hambre física',reason:'Buscar bienestar y desconexión',after:'Comí y me sentí mejor',note:'Registro inicial: la comida me ayudó a desconectarme del estrés.'}]
 const starterWeight:WeightEntry[]=[{id:'starter-weight',date:startDate,kg:115,note:'Peso inicial'}]
 const foodPrompt='Sos el registrador nutricional de Fitia. Interpretás comidas de Argentina. Respondé SOLO JSON válido con title, description, calories, protein, carbs, fat, portion, confidence y notes. Los nutrientes son números o null. confidence: alta, media o baja. Estimá solo si hay información suficiente; no inventes precisión cuando falten porciones, aceite o preparación. Indicá incertidumbre. No juzgues ni recomiendes compensaciones ni dietas extremas.'
 
