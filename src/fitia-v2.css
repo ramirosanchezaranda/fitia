@@ -167,3 +167,11 @@
 .food-chat-foot span{font-size:9px;color:#717b70}
 .food-chat-foot button{border:0;background:transparent;color:#9ba58f;font-size:9px}
 @media(max-width:600px){.food-coach{margin-top:18px;padding-top:18px}.food-chat-compose{flex-direction:column}.food-chat-compose .primary-action{width:100%;min-height:42px}.food-chat-bubble{max-width:96%}.food-chat-messages{max-height:420px}.food-coach-head h2{font-size:17px}}
+
+
+/* Separate recommendations from meal logging and show transparent calorie breakdowns */
+.advisor-page .food-coach{margin-top:0;padding-top:0;border-top:0}
+.advisor-page{max-width:850px}
+.food-breakdown{margin:8px 0 12px;padding-left:18px;color:#b8c1b0;font-size:10px;line-height:1.8}
+.food-breakdown li{padding-left:3px}
+@media(max-width:760px){.mobile-nav{grid-template-columns:repeat(6,minmax(0,1fr))}.mobile-nav button{min-width:0}.mobile-nav button span{font-size:9px}.mobile-nav button svg{width:17px;height:17px}}
