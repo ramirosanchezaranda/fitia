@@ -26,7 +26,7 @@ export default function FitiaApp(){
  const [weights,setWeights]=useState<WeightEntry[]>(()=>read('fitia.weights.v2',starterWeight))
  const [apiKey,setApiKey]=useState(()=>localStorage.getItem('fitia.groqKey')||'')
  const [keyDraft,setKeyDraft]=useState(apiKey),[settings,setSettings]=useState(false),[toast,setToast]=useState('')
- const [food,setFood]=useState(''),[photo,setPhoto]=useState<string|null>(null),[photoName,setPhotoName]=useState(''),[draft,setDraft]=useState<Draft|null>(null),[analyzing,setAnalyzing]=useState(false)
+ const [food,setFood]=useState(''),[photo,setPhoto]=useState<string|null>(null),[photoName,setPhotoName]=useState(''),[draft,setDraft]=useState<Draft|null>(null),[analyzing,setAnalyzing]=useState(false),[estimatingMealId,setEstimatingMealId]=useState<string|null>(null)
  const [foodEmotion,setFoodEmotion]=useState('No lo registré'),[foodHunger,setFoodHunger]=useState('Hambre física')
  const [exerciseType,setExerciseType]=useState('Caminata'),[minutes,setMinutes]=useState('15'),[intensity,setIntensity]=useState('Suave'),[exerciseNote,setExerciseNote]=useState('')
  const [emotion,setEmotion]=useState('Tranquilidad'),[hunger,setHunger]=useState('Algo de hambre física'),[reason,setReason]=useState('Disfrutar la comida'),[after,setAfter]=useState('Me sentí mejor'),[moodNote,setMoodNote]=useState('')
