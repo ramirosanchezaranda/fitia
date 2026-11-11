@@ -46,12 +46,12 @@ export default function FitiaApp(){
  const notify=(message:string)=>{setToast(message);window.setTimeout(()=>setToast(''),3000)}
  const todayMeals=meals.filter(x=>x.date===today()),todayActivities=activities.filter(x=>x.date===today()),todayMoods=moods.filter(x=>x.date===today())
  const todayMinutes=todayActivities.reduce((sum,x)=>sum+x.minutes,0)
+ const currentWeight=[...weights].sort((a,b)=>b.date.localeCompare(a.date))[0]?.kg??profile.startWeight
  const activityMet=(type:string)=>type==='Caminata'?3.3:type==='Fútbol'?7:type==='Fuerza'?3.5:type==='Bicicleta'?6.8:type==='Movilidad'?2.5:3.5
  const activityCalories=(entry:ActivityEntry,kg=currentWeight)=>Math.round(activityMet(entry.type)*(({Suave:0.85,Moderada:1,Intensa:1.2} as Record<string,number>)[entry.intensity]||1)*3.5*kg/200*entry.minutes)
  const todayBurned=todayActivities.reduce((sum,x)=>sum+activityCalories(x),0)
  const todayConsumed=todayMeals.reduce((sum,x)=>sum+(x.calories||0),0)
  const dailyNet=todayConsumed-todayBurned
- const currentWeight=[...weights].sort((a,b)=>b.date.localeCompare(a.date))[0]?.kg??profile.startWeight
  const progress=Math.max(0,Math.min(100,(profile.startWeight-currentWeight)/(profile.startWeight-profile.goalWeight)*100))
  const orderedWeights=useMemo(()=>[...weights].sort((a,b)=>a.date.localeCompare(b.date)),[weights])
  const getModels=async(key:string)=>{
