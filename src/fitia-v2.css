@@ -182,3 +182,29 @@
 .estimate-existing-btn{display:inline-flex;align-items:center;justify-content:center;margin-top:7px;padding:6px 10px;border:1px solid #c4f06b55;border-radius:8px;background:#1b2516;color:#d8f3a1;font-size:10px;font-weight:650}.estimate-existing-btn:disabled{opacity:.55}
 
 .food-items-editor{margin:13px 0;padding:12px;border:1px solid #ffffff16;border-radius:12px;background:#0b0e0f}.food-items-heading{display:grid;gap:4px;margin-bottom:10px}.food-items-heading b{font-size:11px;color:#e4ebdc}.food-items-heading small{font-size:9px;color:#8e9989}.food-item-edit{padding:9px 0;border-top:1px solid #ffffff12}.food-item-fields{display:grid;grid-template-columns:1.2fr 1fr 62px 25px;gap:7px;align-items:end}.food-item-fields label{display:grid;gap:5px;min-width:0;color:#9da797;font-size:9px}.food-item-fields input{width:100%;min-width:0;padding:8px 7px;border:1px solid #ffffff18;border-radius:8px;background:#141819;color:#f2f4ef;font-size:10px}.food-item-fields .delete-btn{padding:8px 3px;color:#d18b82}@media(max-width:420px){.food-item-fields{grid-template-columns:1fr 1fr 58px 22px;gap:5px}.food-item-fields input{font-size:9px;padding:8px 5px}}
+
+/* Home: next-meal recommendation hierarchy */
+.next-meal-panel{margin:0 0 18px;padding:21px;border:1px solid #c4f06b30;border-radius:19px;background:radial-gradient(ellipse at 92% 0%,#c4f06b12,transparent 42%),#101515;box-shadow:0 14px 38px #0002}
+.next-meal-top{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin-bottom:16px}
+.next-meal-top h2{font:700 21px Manrope;margin:6px 0 5px;letter-spacing:-.5px;color:#f0f4e9}
+.next-meal-top p{font-size:11px;color:#9aa496;line-height:1.55;margin:0}
+.next-meal-icon{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border-radius:13px;background:#c4f06b16;color:#d4f58d}
+.meal-idea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.meal-idea-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0;padding:15px;border:1px solid #ffffff13;border-radius:14px;background:#171d1d;transition:border-color .2s,transform .2s}
+.meal-idea-card:hover{border-color:#c4f06b55;transform:translateY(-2px)}
+.meal-idea-number{font:700 10px Manrope;color:#c4f06b;letter-spacing:1px}
+.meal-idea-card h3{font:650 14px/1.35 Manrope;color:#edf2e8;margin:10px 0 7px}
+.meal-idea-card p{font-size:10px;line-height:1.55;color:#b4beb1;margin:0 0 8px}
+.meal-idea-card small{font-size:9px;line-height:1.5;color:#818d80;margin-top:auto;padding-top:5px}
+.meal-idea-card button{display:flex;align-items:center;gap:7px;margin-top:13px;padding:8px 10px;border:1px solid #c4f06b45;border-radius:9px;background:#c4f06b0d;color:#d9f5a5;font-size:9px;font-weight:700}
+.next-meal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;padding-top:12px;border-top:1px solid #ffffff12}
+.next-meal-footer span{display:flex;align-items:center;gap:7px;color:#818d80;font-size:9px;line-height:1.4}
+.next-meal-footer span svg{color:#c4f06b;flex:0 0 auto}
+.next-meal-footer button{flex:0 0 auto;border:0;background:transparent;color:#d4f58d;font-size:10px;font-weight:700}
+.next-meal-footer button:disabled{opacity:.5}
+.mobile-more-wrap{position:relative;display:flex;justify-content:center}
+.mobile-more-menu{position:absolute;right:0;bottom:calc(100% + 12px);display:grid;gap:4px;min-width:155px;padding:7px;border:1px solid #ffffff20;border-radius:13px;background:#151b1b;box-shadow:0 14px 35px #000b}
+.mobile-more-menu button{display:flex;align-items:center;justify-content:flex-start;gap:9px;padding:11px;border:0;border-radius:8px;background:transparent;color:#dce4d7;font-size:11px}
+.mobile-more-menu button:hover{background:#ffffff0c}
+@media(max-width:760px){.next-meal-panel{padding:16px;border-radius:16px}.next-meal-top h2{font-size:18px}.meal-idea-grid{grid-template-columns:1fr;gap:8px}.meal-idea-card{display:grid;grid-template-columns:25px minmax(0,1fr);column-gap:9px;padding:12px}.meal-idea-number{grid-row:1/4;padding-top:2px}.meal-idea-card h3{margin:0 0 5px;font-size:13px}.meal-idea-card p{margin:0 0 4px}.meal-idea-card small{padding:0}.meal-idea-card button{grid-column:2;justify-self:start;margin-top:9px}.next-meal-footer{align-items:flex-start}.next-meal-footer span{max-width:65%}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-nav>button,.mobile-more-wrap>button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.mobile-nav button span{font-size:9px}}
+@media(max-width:390px){.next-meal-panel{padding:13px}.next-meal-footer{gap:7px}.next-meal-footer span{font-size:8px}}
