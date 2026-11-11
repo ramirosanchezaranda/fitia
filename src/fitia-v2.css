@@ -208,3 +208,33 @@
 .mobile-more-menu button:hover{background:#ffffff0c}
 @media(max-width:760px){.next-meal-panel{padding:16px;border-radius:16px}.next-meal-top h2{font-size:18px}.meal-idea-grid{grid-template-columns:1fr;gap:8px}.meal-idea-card{display:grid;grid-template-columns:25px minmax(0,1fr);column-gap:9px;padding:12px}.meal-idea-number{grid-row:1/4;padding-top:2px}.meal-idea-card h3{margin:0 0 5px;font-size:13px}.meal-idea-card p{margin:0 0 4px}.meal-idea-card small{padding:0}.meal-idea-card button{grid-column:2;justify-self:start;margin-top:9px}.next-meal-footer{align-items:flex-start}.next-meal-footer span{max-width:65%}.mobile-nav{grid-template-columns:repeat(5,minmax(0,1fr))}.mobile-nav>button,.mobile-more-wrap>button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}.mobile-nav button span{font-size:9px}}
 @media(max-width:390px){.next-meal-panel{padding:13px}.next-meal-footer{gap:7px}.next-meal-footer span{font-size:8px}}
+
+/* Predictive next-meal logic + more compact mobile home */
+.next-meal-time{display:inline-flex;margin-top:10px;padding:6px 9px;border-radius:8px;background:#c4f06b12;color:#d4f58d;font-size:10px;font-weight:650}
+.meal-idea-card.featured{border-color:#c4f06b48;background:linear-gradient(145deg,#1d281b,#171d1d)}
+@media(max-width:760px){
+ .next-meal-panel{padding:14px;margin-bottom:12px}
+ .next-meal-top{margin-bottom:11px}
+ .next-meal-top h2{font-size:17px}
+ .next-meal-top p{font-size:10px;max-width:290px}
+ .next-meal-time{font-size:9px;margin-top:7px}
+ .meal-idea-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+ .meal-idea-card{display:flex;gap:0;padding:10px;min-height:0}
+ .meal-idea-card.featured{grid-column:1/-1;display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:8px}
+ .meal-idea-card.featured .meal-idea-number{grid-row:1/5}
+ .meal-idea-card h3{font-size:11px;line-height:1.35;margin:5px 0}
+ .meal-idea-card p{font-size:9px;line-height:1.4;margin:0 0 4px}
+ .meal-idea-card small{font-size:8px;line-height:1.35;padding:0}
+ .meal-idea-card button{font-size:9px;padding:7px 9px;margin-top:7px}
+ .meal-idea-card.compact small{display:none}
+ .meal-idea-card.compact button{margin-top:auto}
+ .next-meal-footer{margin-top:10px;padding-top:9px}
+ .next-meal-footer span{font-size:8px}
+ .next-meal-footer button{font-size:9px}
+ .assistant-fab{display:none}
+}
+@media(max-width:390px){
+ .meal-idea-card{padding:8px}
+ .meal-idea-card h3{font-size:10px}
+ .next-meal-panel{padding:12px}
+}
