@@ -263,3 +263,10 @@
 .calorie-target-detail b{font:700 13px Manrope;color:#d9f5a5}
 .calorie-target-detail span{font-size:10px;line-height:1.5;color:#a1ab9c}
 @media(max-width:760px){.calorie-goal-summary{padding:10px;gap:6px}.calorie-goal-summary b{font-size:15px}.calorie-goal-summary span{font-size:8px}}
+
+.fitia-setup{min-height:100dvh;display:grid;place-items:center;padding:24px 16px}
+.fitia-setup form{width:min(560px,100%)}
+.fitia-setup h1{margin:24px 0 8px}
+.fitia-setup form>p{margin-bottom:20px}
+.setup-error{margin:12px 0;color:#ff9d8a}
+.fitia-setup .brand{margin:0;padding:0}
